@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neil Saldanha, Growth and Customer Success</title>
-<meta name="description" content="Growth and customer success in a UK subscription business. 750+ customers reached in under 4 hours, Trustpilot reviews grown from about 30 to over 250, over £25,000 in prepayment sales. Open to roles in London and the UK.">
+<meta name="description" content="Growth and customer success in a UK subscription business. 750+ customers reached in under 4 hours, Trustpilot reviews grown from about 30 to over 300, over £25,000 in prepayment sales. Open to roles in London and the UK.">
 <!-- Link preview (LinkedIn, WhatsApp, Slack) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Neil Saldanha, Growth and Customer Success">
@@ -24,35 +24,48 @@
     --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  @supports (overflow: clip) { html, body { overflow-x: clip; } }
   body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
   a { color: inherit; }
   .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
   @media (max-width: 600px) { .wrap { padding: 0 16px; } }
 
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
-  nav .me { font-weight: 600; text-decoration: none; }
-  nav .links a { color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 15px; }
-  nav .links a:hover { color: var(--ink); }
-  @media (max-width: 700px) { nav .links a:not(:last-child) { display: none; } }
 
-  /* Hero: the name set big, the photo grounded beside the text */
-  .hero { padding: 40px 0 120px; }
-  .name { font-size: clamp(3.4rem, 12.5vw, 10.5rem); font-weight: 800; line-height: .92; letter-spacing: -0.045em; margin: 0 0 56px; }
-  .hero-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: end; }
-  .thesis { font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 24px; max-width: 18ch; }
+  /* Hero: the name set big above a portrait that ripples under the pointer */
+  .hero { padding: 0 0 120px; }
+  .stage { display: flex; flex-direction: column; align-items: center; gap: 28px; padding-top: 40px; }
+  .mast { margin: 0; font-size: 13.4vw; font-weight: 800; line-height: .9; letter-spacing: -0.045em; white-space: nowrap; }
+  .pic { width: min(100%, 46svh, 440px); }
+  .portrait { position: relative; width: 100%; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; background: #eef0ea; }
+  .portrait img, .portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .portrait img { opacity: 0; }
+  .portrait.no-gl img { opacity: 1; }
+  .portrait.no-gl canvas { display: none; }
+  .caps { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .hero-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: start; margin-top: 64px; }
+  .thesis { font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; margin: 0; max-width: 18ch; }
   .lead { font-size: 18px; color: var(--muted); max-width: 52ch; margin: 0 0 16px; }
   .open-to { font-size: 16px; max-width: 52ch; margin: 0 0 32px; }
   .btns { display: flex; gap: 12px; flex-wrap: wrap; }
   .btn { display: inline-block; padding: 14px 22px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 15px; }
   .btn.solid { background: var(--ink); color: #fff; }
   .btn.plain { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; padding-left: 8px; padding-right: 8px; }
-  .photo { width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 4px; justify-self: end; box-shadow: 0 24px 40px -24px rgba(0,0,0,.35); }
   @media (max-width: 820px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .photo { justify-self: start; max-width: 280px; grid-row: 1; }
+    .pic { width: min(100%, 400px); }
+    .hero-grid { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; }
     .hero { padding-bottom: 80px; }
   }
+
+  /* Floating menu */
+  .dock { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 50; display: flex; gap: 2px; padding: 6px; border-radius: 999px; border: 1px solid var(--line); background: #fff; box-shadow: 0 12px 30px -18px rgba(0,0,0,.4); white-space: nowrap; }
+  @supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) { .dock { background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); } }
+  .dock a { text-decoration: none; font-size: 14px; font-weight: 500; padding: 10px 14px; border-radius: 999px; color: var(--ink); }
+  .dock a:hover { background: rgba(0,0,0,.05); }
+  .dock .cta { background: var(--ink); color: #fff; font-weight: 600; }
+  .dock .cta:hover { background: #000; }
+  @media (max-width: 480px) { .dock .opt { display: none; } }
 
   section { padding: 80px 0; }
   @media (min-width: 821px) { section { padding: 96px 0; } }
@@ -67,14 +80,21 @@
   .facts .num { font-variant-numeric: tabular-nums; }
   .facts .num.slow { color: #c0392b; }
   .facts .num.fast { color: var(--accent); transition: color .6s ease; }
-  .facts sup { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .notes { margin: 20px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
-  .notes li { margin: 4px 0; }
-  .notes span { font-family: var(--mono); margin-right: 8px; }
   @media (max-width: 600px) { .facts .num { display: block; padding: 0 0 4px; } .facts td { display: block; border: 0; padding: 0; } .facts tr { display: block; border-top: 1px solid var(--line); padding: 18px 0; } .facts tr:last-child { border-bottom: 1px solid var(--line); } .facts tr:last-child td { border: 0; } }
 
   /* Story */
   .story { font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.45; max-width: 36ch; margin: 0; }
+  .story-grid { display: grid; grid-template-columns: 6fr 5fr; gap: 64px; align-items: start; }
+  .route { list-style: none; margin: 0; padding: 0; position: relative; }
+  .route::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px; width: 1px; background: var(--line); }
+  .route li { position: relative; padding: 0 0 28px 32px; }
+  .route li:last-child { padding-bottom: 0; }
+  .route li::before { content: ""; position: absolute; left: 0; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 1px solid var(--ink); }
+  .route li:last-child::before { background: var(--accent); border-color: var(--accent); }
+  .route .place { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin-right: 10px; }
+  .route .when { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .route p { margin: 4px 0 0; font-size: 16px; color: var(--muted); max-width: 44ch; }
+  @media (max-width: 820px) { .story-grid { grid-template-columns: 1fr; gap: 40px; } }
 
   /* Case studies: hairline rows you can open */
   .case { border-top: 1px solid var(--line); }
@@ -96,6 +116,21 @@
     .case .body { grid-template-columns: 1fr; }
   }
 
+  /* Case studies slide sideways on larger screens (class added by the script) */
+  .work-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+  .count-of { display: none; font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 0; }
+  .work.h { padding: 0; }
+  .work.h .work-pin { height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+  .work.h .work-head { width: 100%; }
+  .work.h .work-head h2 { margin-bottom: 32px; }
+  .work.h .count-of { display: block; }
+  .work.h .track { display: flex; gap: 56px; align-items: flex-start; width: max-content; max-width: none; margin: 0; padding: 0 max(24px, calc((100vw - 1160px) / 2 + 24px)); will-change: transform; }
+  .work.h .case { flex: none; width: min(500px, 40vw); border-bottom: 0; }
+  .work.h .case button { grid-template-columns: 1fr; gap: 6px; padding: 24px 0 18px; cursor: default; pointer-events: none; }
+  .work.h .case .toggle { display: none; }
+  .work.h .case .body { display: grid; grid-template-columns: 1fr; gap: 0; padding: 0; }
+  .work.h .case .body p { font-size: 16px; margin-bottom: 12px; }
+
   /* Quotes: set big, mark hung in the margin */
   .quote { margin: 0 0 72px; }
   .quote p { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 16px; text-indent: -0.42em; max-width: 22ch; }
@@ -110,13 +145,18 @@
   .job h3 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
   .job p { margin: 0; color: var(--muted); font-size: 16px; }
   @media (max-width: 600px) { .job { grid-template-columns: 1fr; gap: 4px; } }
-  .tools { font-size: 17px; max-width: 70ch; margin: 40px 0 0; }
+  .tools-h { font-size: 18px; font-weight: 600; margin: 56px 0 0; }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; margin: 16px 0 0; }
+  .tools div { border-top: 1px solid var(--line); padding: 16px 0; }
+  .tools dt { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .tools dd { margin: 0; font-size: 17px; }
+  @media (max-width: 600px) { .tools { grid-template-columns: 1fr; } }
 
   /* Closing strip and wordmark */
   .close { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 40px 0; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
   .close p { margin: 0; font-size: 18px; max-width: 46ch; }
   .wordmark { font-size: clamp(3rem, 13vw, 11rem); font-weight: 800; letter-spacing: -0.05em; line-height: .85; margin: 64px 0 0; white-space: nowrap; overflow: hidden; }
-  footer { padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+  footer { padding: 24px 0 112px; color: var(--muted); font-size: 14px; }
 
   /* Outside work: four short clips that play as they scroll into view */
   .life-intro { font-size: 18px; color: var(--muted); max-width: 52ch; margin: -24px 0 48px; }
@@ -135,10 +175,14 @@
   .project h3 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; margin: 0 0 20px; }
   .project p { font-size: 18px; max-width: 52ch; margin: 0 0 16px; }
   .project .soon { color: var(--muted); font-size: 16px; }
-  .project .clip { max-width: 340px; justify-self: end; width: 100%; }
+  .built { border-top: 1px solid var(--line); padding-top: 16px; margin: 24px 0; max-width: 52ch; }
+  .built dt { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .built dd { margin: 0; font-size: 16px; }
+  .project .vid { max-width: 420px; width: 100%; justify-self: end; }
+  .project .clip { width: 100%; margin-left: auto; }
   .sound { position: absolute; right: 12px; bottom: 12px; font: 600 13px/1 inherit; font-family: inherit; color: #fff; background: rgba(0,0,0,.55); border: 0; border-radius: 4px; padding: 8px 10px; cursor: pointer; }
   .sound:hover { background: rgba(0,0,0,.75); }
-  @media (max-width: 820px) { .project { grid-template-columns: 1fr; gap: 32px; } .project .clip { justify-self: start; max-width: 280px; } }
+  @media (max-width: 820px) { .project { grid-template-columns: 1fr; gap: 32px; } .project .vid { justify-self: start; max-width: 300px; } }
   @media (max-width: 820px) {
     .reel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; gap: 16px; margin: 0 -16px; padding: 0 16px 8px; scrollbar-width: none; }
     .reel::-webkit-scrollbar { display: none; }
@@ -148,15 +192,21 @@
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="me" href="#">Neil Saldanha</a><div class="links"><a href="#results">Results</a><a href="#work">Case studies</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></div></nav>
+<nav class="dock" aria-label="Sections"><a class="opt" href="#results" data-scroll>Results</a><a href="#work" data-scroll>My work</a><a class="opt" href="#experience" data-scroll>Experience</a><a class="cta" href="mailto:neildhiren@gmail.com?subject=Hello%20Neil">Email me</a></nav>
 
 <div class="wrap">
-<header class="hero">
-  <h1 class="name">Neil Saldanha</h1>
+<header class="hero" id="hero">
+  <div class="stage" id="stage">
+    <h1 class="mast" id="mast"><span>Neil Saldanha</span></h1>
+    <div class="pic">
+      <div class="portrait" id="portrait"><img src="media/portrait.jpg" alt="Neil Saldanha sitting under a tree in a park, smiling"><canvas id="gl" aria-hidden="true"></canvas></div>
+      <div class="caps"><span>London, UK</span></div>
+    </div>
+  </div>
   <div class="hero-grid">
+    <p class="thesis">I find out why customers stay or leave, and fix it.</p>
     <div>
-      <p class="thesis">I find out why customers stay or leave, and fix it.</p>
-      <p class="lead">I work in Tactical Growth, Customer Success at Eat Ping, a UK meal-prep subscription in London. I turn customer evidence into decisions teams act on, and automate manual work so a small team can do more.</p>
+      <p class="lead">I work in Tactical Growth, Customer Success at Eat Ping, a UK meal-prep subscription in London, and I support the operations team at weekends. I turn customer evidence into decisions teams act on, and automate manual work so a small team can do more.</p>
       <p class="open-to">Open to Growth, CRM, Customer Insights Analyst and Customer Success &amp; Operations roles in London, or anywhere in the UK.</p>
       <div class="btns">
         <a class="btn solid" href="mailto:neildhiren@gmail.com?subject=Hello%20Neil">Email me</a>
@@ -164,35 +214,38 @@
         <a class="btn plain" href="https://linkedin.com/in/neildhiren-saldanha" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
-    <img class="photo" src="media/photo.png" alt="Neil Saldanha" onerror="this.remove()">
   </div>
 </header>
 
 <section id="results">
-  <h2>What changed while I was there</h2>
+  <h2>What’s changed since I joined Eat Ping</h2>
   <table class="facts">
-    <tr><td class="num"><span class="count" data-from="0" data-to="750">750</span>+</td><td class="what">customers messaged in under 4 hours, up from about 200 in a full day of typing each message manually<sup>1</sup></td></tr>
-    <tr><td class="num">~30 to <span class="count" data-from="30" data-to="250">250</span>+</td><td class="what">Trustpilot reviews in six months<sup>2</sup></td></tr>
-    <tr><td class="num">£<span class="count" data-from="0" data-to="25000">25,000</span>+</td><td class="what">in sales from prepaid plans I set up<sup>3</sup></td></tr>
-    <tr><td class="num">~<span class="count down" data-from="25" data-to="5">5</span> min</td><td class="what">to log a delivery complaint, down from 20 to 25 minutes<sup>4</sup></td></tr>
-    <tr><td class="num"><span class="count" data-from="0" data-to="54">54</span></td><td class="what">customer interviews across four customer groups<sup>5</sup></td></tr>
+    <tr><td class="num"><span class="count" data-from="0" data-to="750">750</span>+</td><td class="what">customers messaged in under 4 hours, up from about 200 in a full day of typing each message manually across email, WhatsApp and Instagram</td></tr>
+    <tr><td class="num">~30 to <span class="count" data-from="30" data-to="300">300</span>+</td><td class="what">Trustpilot reviews</td></tr>
+    <tr><td class="num">£<span class="count" data-from="0" data-to="25000">25,000</span>+</td><td class="what">in sales from prepaid plans I set up</td></tr>
+    <tr><td class="num">~<span class="count down" data-from="20" data-to="5">5</span> min</td><td class="what">to log a delivery complaint, down from 20 minutes</td></tr>
+    <tr><td class="num"><span class="count" data-from="0" data-to="54">54</span></td><td class="what">customer interviews across four customer groups</td></tr>
   </table>
-  <ol class="notes">
-    <li><span>1</span>WhatsApp messages sent in one session, before and after the Excel macro I built.</li>
-    <li><span>2</span>Public review count on Trustpilot at the start and after six months.</li>
-    <li><span>3</span>Total paid upfront for future weeks across the prepaid plans.</li>
-    <li><span>4</span>Time to log one complaint, before and after the Excel logging tool.</li>
-    <li><span>5</span>Customer interviews, presented to the founder and the wider team in a strategy deck.</li>
-  </ol>
 </section>
 
 <section id="story">
   <h2>How I got here</h2>
-  <p class="story">I got my internship at Eat Ping by sending the founder a message out of the blue. Within ten weeks I was offered a full-time role in the Tactical Growth team. Before that I studied engineering and ran manufacturing projects, which is where I learned to plan, track and get sign-off across teams.</p>
+  <div class="story-grid">
+    <p class="story">I got my internship at Eat Ping by sending the founder a message out of the blue. Within ten weeks I was offered a full-time role in the Tactical Growth team. Before that I studied engineering and ran manufacturing projects, which is where I learned to plan, track and get sign-off across teams.</p>
+    <ol class="route">
+      <li><span class="place">Bangalore</span><span class="when">2019 to 2024</span><p>Mechanical engineering degree, then running design-to-assembly projects at STEER World.</p></li>
+      <li><span class="place">Coventry</span><span class="when">2024 to 2025</span><p>MSc Engineering Business Management at Warwick, working part time at Vita Student.</p></li>
+      <li><span class="place">London</span><span class="when">2025 to now</span><p>Messaged Eat Ping's founder, started as an intern in October 2025 and went full time in January 2026.</p></li>
+    </ol>
+  </div>
 </section>
 
-<section id="work">
-  <h2>Case studies</h2>
+</div>
+
+<section id="work" class="work">
+ <div class="work-pin">
+  <div class="wrap work-head"><h2>How I got these results</h2><p class="count-of"><span id="wc">1</span> of 5</p></div>
+  <div class="wrap track" id="track">
 
   <div class="case open"><button aria-expanded="true"><h3>Scaling WhatsApp outreach</h3><span class="metric">750+ in under 4 hours</span><span class="toggle">Close</span></button>
     <div class="body">
@@ -203,22 +256,22 @@
       <p class="result"><b>Result.</b> Over 750 customers reached in under 4 hours instead of 200 in a full day, with no extra headcount or software cost. The rest of my day was free for other work.</p>
     </div></div>
 
-  <div class="case"><button aria-expanded="false"><h3>Faster complaint logging</h3><span class="metric">20 to 25 min down to 5</span><span class="toggle">Open</span></button>
+  <div class="case"><button aria-expanded="false"><h3>Faster complaint logging</h3><span class="metric">20 min down to 5</span><span class="toggle">Open</span></button>
     <div class="body">
       <div>
-        <p><b>The problem.</b> Logging one delivery complaint took 20 to 25 minutes of looking up details across different systems.</p>
+        <p><b>The problem.</b> Logging one delivery complaint took about 20 minutes of looking up details across different systems.</p>
         <p><b>What I did.</b> I built an Excel tool that fills in the customer, order, payment and courier details from a phone number or email, and a macro that posts each issue to Slack.</p>
       </div>
-      <p class="result"><b>Result.</b> About 5 minutes per complaint, a cut of 75 to 80%.</p>
+      <p class="result"><b>Result.</b> About 5 minutes per complaint, a cut of 75%.</p>
     </div></div>
 
-  <div class="case"><button aria-expanded="false"><h3>Growing customer reviews</h3><span class="metric">~30 to 250+ reviews</span><span class="toggle">Open</span></button>
+  <div class="case"><button aria-expanded="false"><h3>Growing customer reviews</h3><span class="metric">~30 to 300+ reviews</span><span class="toggle">Open</span></button>
     <div class="body">
       <div>
         <p><b>The problem.</b> While I was trying to win back inactive customers (people who signed up but never ordered), many told me other brands had better Trustpilot scores. They had joined to look at the menu, not to buy. With only about 30 reviews, we were short on social proof.</p>
         <p><b>What I did.</b> I took over review generation and built the outreach step by step. I contacted every customer we delivered to each week, and sent the Trustpilot link to the ones who replied and had a good experience.</p>
       </div>
-      <p class="result"><b>Result.</b> Over 250 reviews in six months, more than eight times where we started.</p>
+      <p class="result"><b>Result.</b> Over 250 reviews in the first six months and over 300 now, ten times where we started.</p>
     </div></div>
 
   <div class="case"><button aria-expanded="false"><h3>Bulk prepayment programme</h3><span class="metric">£25,000+ in sales</span><span class="toggle">Open</span></button>
@@ -238,8 +291,11 @@
       </div>
       <p class="result"><b>Result.</b> When a trend shows up, the team makes a plan in the same call and the change goes into the next production cycle. <a href="https://lnkd.in/p/g3PvGd6x" target="_blank" rel="noopener">My LinkedIn post about it</a></p>
     </div></div>
+  </div>
+ </div>
 </section>
 
+<div class="wrap">
 <section id="testimonials">
   <h2>What people I work with say</h2>
   <blockquote class="quote"><p>“Neil is the hardest worker I’ve ever met.”</p><cite>James W., Eat Ping, in a <a href="https://lnkd.in/p/gP6AWiPr" target="_blank" rel="noopener">LinkedIn post</a></cite></blockquote>
@@ -249,14 +305,20 @@
 <section id="experience">
   <h2>Experience</h2>
   <div class="jobs">
-    <div class="job"><span class="when">Oct 2025 to now, London</span><div><h3>Tactical Growth, Customer Success at Eat Ping</h3><p>I'm the single point of contact for customer experience: customer success, email, WhatsApp and weekly feedback reporting to the founder.</p></div></div>
+    <div class="job"><span class="when">Oct 2025 to now, London</span><div><h3>Tactical Growth, Customer Success at Eat Ping</h3><p>I'm the single point of contact for customer experience: customer success, email, WhatsApp and weekly feedback reporting to the founder. Since October 2025 I've also supported the operations team at weekends, so I work across growth, customer success and operations in a fast-growing start-up.</p></div></div>
     <div class="job"><span class="when">Mar 2025 to Dec 2025, Coventry</span><div><h3>Customer Service Assistant (part time) at Vita Student</h3><p>Front desk and operations for over 750 rooms. I triaged tickets in Salesforce and co-organised weekly events.</p></div></div>
     <div class="job"><span class="when">Sep 2024 to Sep 2025</span><div><h3>MSc Engineering Business Management, Merit, University of Warwick</h3><p>My dissertation was on risk management in engineering projects.</p></div></div>
     <div class="job"><span class="when">Oct 2023 to Aug 2024, Bangalore</span><div><h3>Mechanical Design Trainee at STEER World</h3><p>I ran five design-to-assembly projects at once and cut delays by about 5% through change control and cross-team sign-off.</p></div></div>
     <div class="job"><span class="when">Aug 2022 to Sep 2022, India</span><div><h3>Engineering Intern (MRO) at Hindustan Aeronautics Limited</h3><p>I scheduled and documented inspections on Kiran Mk.II jet trainers alongside licensed engineers.</p></div></div>
     <div class="job"><span class="when">2019 to 2023</span><div><h3>BEng Mechanical Engineering, First Class with Distinction</h3><p>New Horizon College of Engineering, India. Top 5% of the cohort.</p></div></div>
   </div>
-  <p class="tools">Tools I use: Excel with VBA, Mailchimp, WhatsApp Business flows on Zepic and 360dialog, Stripe, Notion and Canva. I also use Tableau, SQL, Salesforce and Webflow, and I built this site with Claude Code.</p>
+  <h3 class="tools-h">Tools I use</h3>
+  <dl class="tools">
+    <div><dt>Data and research</dt><dd>Excel with VBA, SQL, Tableau, Microsoft Forms</dd></div>
+    <div><dt>Messaging and CRM</dt><dd>Mailchimp, Klaviyo, WhatsApp Business flows on Zepic and 360dialog</dd></div>
+    <div><dt>Service and payments</dt><dd>Salesforce, Stripe</dd></div>
+    <div><dt>Content and building</dt><dd>Notion, Canva, Webflow, Claude Code (I built this site with it)</dd></div>
+  </dl>
 </section>
 
 <section id="project">
@@ -266,9 +328,10 @@
       <h3>Side by Side</h3>
       <p>I'm building a private fitness tracker for partners and small groups. You log your weight, training, food, water and habits, then pick exactly what each person in your circle can see. You can cheer each other on and set shared goals.</p>
       <p>Your data is encrypted on your phone before it leaves, so nobody else can read it, me included. I built it with Claude Code.</p>
+      <dl class="built"><dt>Built with</dt><dd>Claude Code, plain JavaScript, HTML and CSS, Supabase for the database and notifications, Cloudflare for hosting, the Claude API to estimate meals from a photo, and Open Food Facts for barcode scanning</dd></dl>
       <p class="soon">It isn't public yet. If you'd like to try it when it opens, <a href="mailto:neildhiren@gmail.com?subject=Side%20by%20Side">email me</a>.</p>
     </div>
-    <figure class="clip"><div class="frame"><video src="media/side-by-side.mp4" poster="media/side-by-side.jpg" muted loop playsinline preload="none" aria-label="A 15-second teaser of the Side by Side app"></video><span class="state">Paused</span><button class="sound" type="button" aria-pressed="false">Sound on</button></div></figure>
+    <div class="vid"><figure class="clip" id="teaser"><div class="frame"><video src="media/side-by-side.mp4" poster="media/side-by-side.jpg" muted loop playsinline preload="none" aria-label="A 15-second teaser of the Side by Side app"></video><span class="state">Paused</span><button class="sound" type="button" aria-pressed="false">Play with sound</button></div></figure></div>
   </div>
 </section>
 
@@ -347,17 +410,18 @@
       fio.observe(facts);
     }
 
-    // Sound button on the Side by Side teaser (browsers only autoplay muted video)
-    document.querySelectorAll('.sound').forEach(function (b) {
-      b.addEventListener('click', function (e) {
+    // Side by Side teaser: "Play with sound" restarts it with the music; press again to mute
+    var tz = document.getElementById('teaser');
+    if (tz) {
+      var tb = tz.querySelector('.sound'), tv = tz.querySelector('video');
+      tb.addEventListener('click', function (e) {
         e.stopPropagation();
-        var c = b.closest('.clip'), v = c.querySelector('video');
-        v.muted = !v.muted;
-        b.textContent = v.muted ? 'Sound on' : 'Sound off';
-        b.setAttribute('aria-pressed', String(!v.muted));
-        if (!v.muted) { delete c.dataset.held; play(c); }
+        if (tv.muted) { try { tv.currentTime = 0; } catch (x) {} tv.muted = false; delete tz.dataset.held; play(tz); }
+        else { tv.muted = true; }
+        tb.textContent = tv.muted ? 'Play with sound' : 'Mute';
+        tb.setAttribute('aria-pressed', String(!tv.muted));
       });
-    });
+    }
     if (!reduce && 'IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
@@ -381,6 +445,146 @@
       drift();
     }
   })();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const hasGsap = !!window.gsap && !!window.ScrollTrigger;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+  /* ---------- name fitted edge to edge ---------- */
+  const placeMast = () => {
+    const mast = $('#mast'), span = mast.firstElementChild;
+    mast.style.fontSize = '100px';
+    const w = span.getBoundingClientRect().width || 1;
+    mast.style.fontSize = (100 * document.documentElement.clientWidth * .92 / w) + 'px';
+  };
+  placeMast();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { placeMast(); hasGsap && ScrollTrigger.refresh(); });
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { placeMast(); hasGsap && ScrollTrigger.refresh(); }, 120); });
+
+  /* ---------- smooth scroll (mouse wheel only; phones keep their own scrolling) ---------- */
+  let lenis = null;
+  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+  if (!reduce && hasGsap && window.Lenis) {
+    lenis = new Lenis({ duration: 1.1, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, syncTouch: false });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  $$('[data-scroll]').forEach(a => a.addEventListener('click', e => {
+    const el = $(a.getAttribute('href')); if (!el) return; e.preventDefault();
+    if (lenis) lenis.scrollTo(el, { duration: 1.4 }); else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  }));
+
+  /* ---------- hero: the photo ripples under the pointer or finger ---------- */
+  const heroGL = (() => {
+    const wrap = $('#portrait'), canvas = $('#gl');
+    let gl = null;
+    try { gl = canvas.getContext('webgl', { premultipliedAlpha: false, antialias: false, alpha: true, preserveDrawingBuffer: true }); } catch (e) {}
+    if (!gl) { wrap.classList.add('no-gl'); return null; }
+    const vs = 'attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision mediump float;varying vec2 uv;
+      uniform sampler2D tex;uniform vec2 res,mouse;uniform float time,hover,reveal,sweep,scroll;
+      float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+        return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
+      void main(){
+        vec2 u=(uv-vec2(.5,0.))/(1.+scroll*.06)+vec2(.5,0.);
+        vec2 asp=vec2(res.x/res.y,1.);
+        float d=distance(uv*asp,mouse*asp);
+        float infl=hover*smoothstep(.36,0.,d);
+        float w=noise(uv*5.+time*.35)-.5;
+        vec2 off=normalize(uv-mouse+1e-4)*infl*.035+vec2(w,-w)*infl*.025;
+        float ca=infl*.008;
+        vec4 base=texture2D(tex,u-off);
+        float r=texture2D(tex,u-off*1.3+vec2(ca,0.)).r;
+        float b=texture2D(tex,u-off*.7-vec2(ca,0.)).b;
+        vec3 col=vec3(r,base.g,b);
+        float a=base.a;
+        float s=uv.x*.55+uv.y*.45;
+        col+=smoothstep(.09,0.,abs(s-sweep))*.18;
+        float edge=uv.y+(noise(uv*vec2(6.,3.)+time*.2)-.5)*.14;
+        float rv=reveal*1.2;
+        a*=1.-smoothstep(rv-.07,rv,edge);
+        gl_FragColor=vec4(col,a);
+      }`;
+    const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+    let prog;
+    try { prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw 0; gl.useProgram(prog); }
+    catch (e) { wrap.classList.add('no-gl'); return null; }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = n => gl.getUniformLocation(prog, n);
+    const u = { res: U('res'), mouse: U('mouse'), time: U('time'), hover: U('hover'), reveal: U('reveal'), sweep: U('sweep'), scroll: U('scroll') };
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    const st = { reveal: (reduce || !hasGsap) ? 1 : 0, sweep: -1, hover: 0, hoverT: 0, mx: .5, my: .6, tx: .5, ty: .6, scroll: 0, ready: false, visible: true };
+    const im = new Image();
+    im.onload = () => {
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+      [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+      st.ready = true;
+      if (hasGsap && !reduce) gsap.timeline().to(st, { reveal: 1, duration: 1.7, ease: 'power3.inOut' }).to(st, { sweep: 1.4, duration: 1.6, ease: 'power2.inOut' }, '-=.5');
+    };
+    im.onerror = () => wrap.classList.add('no-gl');
+    im.src = 'media/portrait.jpg';
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); wrap.classList.add('no-gl'); });
+    const size = () => { const dpr = Math.min(devicePixelRatio || 1, 2), r = wrap.getBoundingClientRect(); canvas.width = Math.max(1, Math.round(r.width * dpr)); canvas.height = Math.max(1, Math.round(r.height * dpr)); gl.viewport(0, 0, canvas.width, canvas.height); };
+    size(); addEventListener('resize', size);
+    const at = (x, y) => { const r = wrap.getBoundingClientRect(); st.tx = (x - r.left) / r.width; st.ty = 1 - (y - r.top) / r.height; };
+    if (fine) {
+      wrap.addEventListener('pointermove', e => { at(e.clientX, e.clientY); st.hoverT = 1; });
+      wrap.addEventListener('pointerleave', () => { st.hoverT = 0; });
+    } else {
+      wrap.addEventListener('touchstart', e => { const t = e.touches[0]; at(t.clientX, t.clientY); st.mx = st.tx; st.my = st.ty; st.hoverT = .8; }, { passive: true });
+      wrap.addEventListener('touchmove', e => { const t = e.touches[0]; at(t.clientX, t.clientY); st.hoverT = .8; }, { passive: true });
+      wrap.addEventListener('touchend', () => { st.hoverT = 0; }, { passive: true });
+    }
+    new IntersectionObserver(([en]) => { st.visible = en.isIntersecting; }).observe(wrap);
+    const t0 = performance.now();
+    const draw = () => {
+      requestAnimationFrame(draw);
+      if (!st.ready || !st.visible || document.hidden) return;
+      const t = (performance.now() - t0) / 1000;
+      st.mx += (st.tx - st.mx) * .08; st.my += (st.ty - st.my) * .08;
+      st.hover += (st.hoverT - st.hover) * .06;
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(u.res, canvas.width, canvas.height); gl.uniform2f(u.mouse, st.mx, st.my); gl.uniform1f(u.time, t);
+      gl.uniform1f(u.hover, reduce ? 0 : st.hover); gl.uniform1f(u.reveal, st.reveal); gl.uniform1f(u.sweep, st.sweep); gl.uniform1f(u.scroll, st.scroll);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+    draw();
+    return st;
+  })();
+
+  if (!hasGsap) return;
+  if (!reduce) ScrollTrigger.create({ trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true, onUpdate: s => { if (heroGL) heroGL.scroll = s.progress; } });
+
+  const mm = gsap.matchMedia();
+  /* ---------- case studies slide sideways on larger screens ---------- */
+  mm.add('(min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)', () => {
+    const work = $('#work'), track = $('#track'), cases = $$('#track .case'), wc = $('#wc');
+    work.classList.add('h');
+    const dist = () => { const last = track.lastElementChild, gut = parseFloat(getComputedStyle(track).paddingLeft) || 24; return Math.max(0, last.offsetLeft + last.offsetWidth + gut - innerWidth); };
+    const tween = gsap.to(track, { x: () => -dist(), ease: 'none',
+      scrollTrigger: { trigger: work, pin: '.work-pin', start: 'top top', end: () => '+=' + dist(), scrub: .8, invalidateOnRefresh: true, anticipatePin: 1 } });
+    cases.forEach((c, i) => ScrollTrigger.create({ trigger: c, containerAnimation: tween, start: 'left 60%', end: 'right 60%', onToggle: s => { if (s.isActive) wc.textContent = i + 1; } }));
+    return () => { work.classList.remove('h'); gsap.set(track, { clearProps: 'transform' }); };
+  });
+  /* ---------- the teaser grows as you scroll to it ---------- */
+  mm.add('(min-width: 821px) and (prefers-reduced-motion: no-preference)', () => {
+    gsap.fromTo('#teaser', { width: '62%' }, { width: '100%', ease: 'none', scrollTrigger: { trigger: '#project', start: 'top 85%', end: 'center 55%', scrub: true } });
+  });
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
 </script>
 </body>
 </html>
