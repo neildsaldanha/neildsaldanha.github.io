@@ -35,6 +35,9 @@
 
   /* Hero: the name set big above a portrait that ripples under the pointer */
   .hero { padding: 0 0 120px; }
+  .hero { position: relative; }
+  #dust { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .hero > *:not(#dust) { position: relative; z-index: 1; }
   .stage { display: flex; flex-direction: column; align-items: center; gap: 28px; padding-top: 40px; }
   .mast { margin: 0; font-size: 13.4vw; font-weight: 800; line-height: .9; letter-spacing: -0.045em; white-space: nowrap; }
   .pic { width: min(100%, 46svh, 440px); }
@@ -130,6 +133,11 @@
   .work.h .case .toggle { display: none; }
   .work.h .case .body { display: grid; grid-template-columns: 1fr; gap: 0; padding: 0; }
   .work.h .case .body p { font-size: 16px; margin-bottom: 12px; }
+  .work.ring .track { display: block; position: relative; width: 100%; max-width: none; margin: 0; padding: 0; perspective: 1700px; transform-style: preserve-3d; }
+  .work.ring .case { position: absolute; left: 50%; top: 0; width: min(520px, 42vw); margin-left: calc(min(520px, 42vw) / -2); box-sizing: border-box;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 4px 28px 22px; box-shadow: 0 40px 70px -40px rgba(0,0,0,.3);
+    transition: opacity .2s linear; will-change: transform, opacity; }
+  .work.ring .case:last-of-type { border-bottom: 1px solid var(--line); }
 
   /* Quotes: set big, mark hung in the margin */
   .quote { margin: 0 0 72px; }
@@ -196,6 +204,7 @@
 
 <div class="wrap">
 <header class="hero" id="hero">
+  <canvas id="dust" aria-hidden="true"></canvas>
   <div class="stage" id="stage">
     <h1 class="mast" id="mast"><span>Neil Saldanha</span></h1>
     <div class="pic">
@@ -570,21 +579,74 @@
   if (!reduce) ScrollTrigger.create({ trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true, onUpdate: s => { if (heroGL) heroGL.scroll = s.progress; } });
 
   const mm = gsap.matchMedia();
-  /* ---------- case studies slide sideways on larger screens ---------- */
+  /* ---------- case studies turn like a 3D carousel on larger screens ---------- */
   mm.add('(min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)', () => {
-    const work = $('#work'), track = $('#track'), cases = $$('#track .case'), wc = $('#wc');
-    work.classList.add('h');
-    const dist = () => { const last = track.lastElementChild, gut = parseFloat(getComputedStyle(track).paddingLeft) || 24; return Math.max(0, last.offsetLeft + last.offsetWidth + gut - innerWidth); };
-    const tween = gsap.to(track, { x: () => -dist(), ease: 'none',
-      scrollTrigger: { trigger: work, pin: '.work-pin', start: 'top top', end: () => '+=' + dist(), scrub: .8, invalidateOnRefresh: true, anticipatePin: 1 } });
-    cases.forEach((c, i) => ScrollTrigger.create({ trigger: c, containerAnimation: tween, start: 'left 60%', end: 'right 60%', onToggle: s => { if (s.isActive) wc.textContent = i + 1; } }));
-    return () => { work.classList.remove('h'); gsap.set(track, { clearProps: 'transform' }); };
+    // The five case studies turn like a 3D carousel as you scroll: the one in front faces you, the others angle away
+    const work = $('#work'), track = $('#track'), cases = $$('#track .case'), wc = $('#wc'), n = cases.length;
+    work.classList.add('h', 'ring');
+    const fit = () => { track.style.height = Math.max(...cases.map(c => c.offsetHeight)) + 'px'; };
+    const place = p => {
+      cases.forEach((c, i) => {
+        const d = i - p, a = Math.abs(d);
+        c.style.transform = 'translateX(' + (d * 72) + '%) translateZ(' + (-a * 280) + 'px) rotateY(' + (-d * 40) + 'deg)';
+        c.style.opacity = Math.max(0, 1 - Math.min(a, 2) * 0.5);
+        c.style.zIndex = 100 - Math.round(a * 10);
+      });
+      wc.textContent = Math.min(n, Math.round(p) + 1);
+    };
+    fit(); place(0);
+    const st = ScrollTrigger.create({ trigger: work, pin: '.work-pin', start: 'top top', end: () => '+=' + (n - 1) * innerHeight * 0.7,
+      scrub: .8, anticipatePin: 1, invalidateOnRefresh: true, snap: { snapTo: 1 / (n - 1), duration: { min: .2, max: .5 }, ease: 'power1.inOut' },
+      onUpdate: s => place(s.progress * (n - 1)), onRefresh: fit });
+    return () => { st.kill(); work.classList.remove('h', 'ring'); track.style.height = ''; cases.forEach(c => { c.style.transform = c.style.opacity = c.style.zIndex = ''; }); };
   });
   /* ---------- the teaser grows as you scroll to it ---------- */
   mm.add('(min-width: 821px) and (prefers-reduced-motion: no-preference)', () => {
     gsap.fromTo('#teaser', { width: '62%' }, { width: '100%', ease: 'none', scrollTrigger: { trigger: '#project', start: 'top 85%', end: 'center 55%', scrub: true } });
   });
   addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+<script>
+// Hero dust: a light field of drifting particles behind the name that moves away from the mouse.
+(function () {
+  var c = document.getElementById('dust'); if (!c || !c.getContext) return;
+  var hero = document.getElementById('hero'), x = c.getContext('2d');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, P = [], mx = -9999, my = -9999, on = true, raf = 0;
+  function size() {
+    var r = hero.getBoundingClientRect(); W = r.width; H = Math.min(r.height, innerHeight * 1.1);
+    c.style.height = H + 'px'; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(170, W * H / 7000)); P = [];
+    for (var i = 0; i < n; i++) P.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25,
+      r: Math.random() * 1.8 + .9, g: Math.random() < .18, a: Math.random() * .3 + .25, ox: 0, oy: 0 });
+  }
+  function draw() {
+    x.clearRect(0, 0, W, H);
+    x.lineWidth = .6;
+    for (var i = 0; i < P.length; i++) for (var j = i + 1; j < P.length; j++) {
+      var a = P[i], b = P[j], ex = a.x + a.ox - b.x - b.ox, ey = a.y + a.oy - b.y - b.oy, e2 = ex * ex + ey * ey;
+      if (e2 < 9000) { x.strokeStyle = 'rgba(17,17,17,' + (.12 * (1 - e2 / 9000)) + ')'; x.beginPath(); x.moveTo(a.x + a.ox, a.y + a.oy); x.lineTo(b.x + b.ox, b.y + b.oy); x.stroke(); }
+    }
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i];
+      if (!still) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -5) p.x = W + 5; if (p.x > W + 5) p.x = -5; if (p.y < -5) p.y = H + 5; if (p.y > H + 5) p.y = -5;
+        var dx = p.x + p.ox - mx, dy = p.y + p.oy - my, d2 = dx * dx + dy * dy;
+        if (d2 < 14400) { var f = (1 - Math.sqrt(d2) / 120) * 2.2, d = Math.sqrt(d2) || 1; p.ox += dx / d * f; p.oy += dy / d * f; }
+        p.ox *= .93; p.oy *= .93;
+      }
+      x.beginPath(); x.arc(p.x + p.ox, p.y + p.oy, p.r, 0, 6.283);
+      x.fillStyle = p.g ? 'rgba(15,118,110,' + (p.a + .25) + ')' : 'rgba(17,17,17,' + p.a + ')'; x.fill();
+    }
+    if (!still && on) raf = requestAnimationFrame(draw);
+  }
+  addEventListener('mousemove', function (e) { var r = c.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
+  document.addEventListener('mouseleave', function () { mx = my = -9999; });
+  var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { size(); if (still) draw(); }, 150); });
+  new IntersectionObserver(function (e) { on = e[0].isIntersecting; cancelAnimationFrame(raf); if (on || still) draw(); }).observe(c);
+  size(); draw();
 })();
 </script>
 </body>
