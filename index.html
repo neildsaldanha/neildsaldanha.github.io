@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neil Saldanha, Growth and Customer Success</title>
-<meta name="description" content="Growth and customer success in a UK subscription business. customer outreach up more than 3.5 times with a free Excel macro, Trustpilot reviews grown from about 30 to over 300, over £25,000 in prepayment sales. Open to roles in London and the UK.">
+<meta name="description" content="Growth and customer success in a UK subscription business. Customer outreach up more than 3.5 times with a free Excel macro, Trustpilot reviews grown from about 30 to over 300, over £25,000 in prepayment sales. Open to roles in London and the UK.">
 <!-- Link preview (LinkedIn, WhatsApp, Slack) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Neil Saldanha, Growth and Customer Success">
@@ -93,7 +93,7 @@
   .route li { position: relative; padding: 0 0 28px 32px; }
   .route li:last-child { padding-bottom: 0; }
   .route li::before { content: ""; position: absolute; left: 0; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 1px solid var(--ink); }
-  .route li:last-child::before { background: var(--accent); border-color: var(--accent); }
+  .route li:first-child::before { background: var(--accent); border-color: var(--accent); }
   .route .place { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin-right: 10px; }
   .route .when { font-family: var(--mono); font-size: 13px; color: var(--muted); }
   .route p { margin: 4px 0 0; font-size: 16px; color: var(--muted); max-width: 44ch; }
@@ -166,9 +166,9 @@
   .wordmark { font-size: clamp(3rem, 13vw, 11rem); font-weight: 800; letter-spacing: -0.05em; line-height: .85; margin: 64px 0 0; white-space: nowrap; overflow: hidden; }
   footer { padding: 24px 0 112px; color: var(--muted); font-size: 14px; }
 
-  /* Outside work: four short clips that play as they scroll into view */
+  /* Outside work: three short clips that play as they scroll into view */
   .life-intro { font-size: 18px; color: var(--muted); max-width: 52ch; margin: -24px 0 48px; }
-  .reel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: start; }
+  .reel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; align-items: start; }
   .clip { margin: 0; will-change: transform; }
   .clip:nth-child(even) { margin-top: 72px; }
   .clip .frame { position: relative; aspect-ratio: 9 / 16; border-radius: 6px; overflow: hidden; background: #f2f2f2; cursor: pointer; box-shadow: 0 30px 40px -30px rgba(0,0,0,.45); }
@@ -233,7 +233,7 @@
     <tr><td class="num">~30 to <span class="count" data-from="30" data-to="300">300</span>+</td><td class="what">Trustpilot reviews</td></tr>
     <tr><td class="num">£<span class="count" data-from="0" data-to="25000">25,000</span>+</td><td class="what">in sales from prepaid plans I set up</td></tr>
     <tr><td class="num">~<span class="count down" data-from="20" data-to="5">5</span> min</td><td class="what">to log a delivery complaint, down from 20 minutes</td></tr>
-    <tr><td class="num"><span class="count" data-from="0" data-to="54">54</span></td><td class="what">customer interviews across four customer groups</td></tr>
+    <tr><td class="num"><span class="count" data-from="0" data-to="50">50</span>+</td><td class="what">customer interviews across four groups</td></tr>
   </table>
 </section>
 
@@ -242,9 +242,9 @@
   <div class="story-grid">
     <p class="story">I got my internship at Eat Ping by sending the founder a message out of the blue. Within ten weeks I was offered a full-time role in the Tactical Growth team. Before that I studied engineering and ran manufacturing projects, which is where I learned to plan, track and get sign-off across teams.</p>
     <ol class="route">
-      <li><span class="place">Bangalore</span><span class="when">2019 to 2024</span><p>Mechanical engineering degree, then running design-to-assembly projects at STEER World.</p></li>
-      <li><span class="place">Coventry</span><span class="when">2024 to 2025</span><p>MSc Engineering Business Management at Warwick, working part time at Vita Student.</p></li>
       <li><span class="place">London</span><span class="when">2025 to now</span><p>Messaged Eat Ping's founder, started as an intern in October 2025 and went full time in January 2026.</p></li>
+      <li><span class="place">Coventry</span><span class="when">2024 to 2025</span><p>MSc Engineering Business Management at Warwick, working part time at Vita Student.</p></li>
+      <li><span class="place">Bangalore</span><span class="when">2019 to 2024</span><p>Mechanical engineering degree, then running design-to-assembly projects at STEER World.</p></li>
     </ol>
   </div>
 </section>
@@ -253,16 +253,34 @@
 
 <section id="work" class="work">
  <div class="work-pin">
-  <div class="wrap work-head"><h2>How I got these results</h2><p class="count-of"><span id="wc">1</span> of 5</p></div>
+  <div class="wrap work-head"><h2>How I got these results</h2><p class="count-of"><span id="wc">1</span> of 7</p></div>
   <div class="wrap track" id="track">
 
-  <div class="case open"><button aria-expanded="true"><h3>Scaling WhatsApp outreach</h3><span class="metric">3.5x+ outreach, same team</span><span class="toggle">Close</span></button>
+  <div class="case open"><button aria-expanded="true"><h3>Automating customer outreach</h3><span class="metric">3.5x+ outreach, same team</span><span class="toggle">Close</span></button>
     <div class="body">
       <div>
         <p><b>The problem.</b> Growth outreach to customers was typed by hand, one message at a time. It took a whole day, and there was no budget for paid tools.</p>
-        <p><b>What I did.</b> I found a free way with an Excel VBA macro. It takes a column of names and numbers, fills them into a pre-written message, and sends each one when I press Start. Later I automated most day-to-day customer service with WhatsApp Business flows (Zepic, 360dialog) and a Claude project for inbound email.</p>
+        <p><b>What I did.</b> So I built a free Excel VBA macro. It takes a column of names and numbers, fills them into a pre-written message, and sends each one when I press Start.</p>
       </div>
       <p class="result"><b>Result.</b> More than 3.5 times the daily outreach, done in under 4 hours instead of a full day, with no extra headcount or software cost. The rest of my day was free for other work.</p>
+    </div></div>
+
+  <div class="case"><button aria-expanded="false"><h3>Customer interviews</h3><span class="metric">50+ customers, 4 groups</span><span class="toggle">Open</span></button>
+    <div class="body">
+      <div>
+        <p><b>The problem.</b> We wanted to understand what our customers really want: why they order, why they stay, why they cancel and what brought them to Eat Ping in the first place. Getting busy customers to give up their time and answer all of that was the hard part.</p>
+        <p><b>What I did.</b> I split customers into four groups: new, long-term, paused and cancelled. Then I asked each group the questions that mattered for them, covering the food, our content, the user experience and our customer service. Over 50 customers gave us full, useful answers, and I presented the findings to the founder and the team in a strategy deck.</p>
+      </div>
+      <p class="result"><b>Result.</b> The findings shaped our paid social approach and a packaging change, and showed us which cuisine to launch next and what to change on the website. That led to the Indian menu we launched in September 2026 and the changes in our new website.</p>
+    </div></div>
+
+  <div class="case"><button aria-expanded="false"><h3>New menu and website launch</h3><span class="metric">Every launch email and WhatsApp message</span><span class="toggle">Open</span></button>
+    <div class="body">
+      <div>
+        <p><b>The problem.</b> Our customer interviews showed which cuisine to launch next and what the website needed. When we launched the new Indian menu and website, every group of customers needed to hear about it: those ordering every week, those who had stopped ordering and those who had cancelled.</p>
+        <p><b>What I did.</b> I planned and wrote every WhatsApp marketing message and designed every marketing email for the launch, as part of a 12-week email plan for active, inactive and cancelled customers. I also wrote a guide to the launch marketing process, and I A/B test send times and subject lines in Mailchimp, logging every result in Notion.</p>
+      </div>
+      <p class="result"><b>Result.</b> The founder approved the whole launch plan, and our email open rates have gone up since the testing started.</p>
     </div></div>
 
   <div class="case"><button aria-expanded="false"><h3>Faster complaint logging</h3><span class="metric">20 min down to 5</span><span class="toggle">Open</span></button>
@@ -283,22 +301,22 @@
       <p class="result"><b>Result.</b> Over 250 reviews in the first six months and over 300 now, ten times where we started.</p>
     </div></div>
 
-  <div class="case"><button aria-expanded="false"><h3>Bulk prepayment programme</h3><span class="metric">£25,000+ in sales</span><span class="toggle">Open</span></button>
+  <div class="case"><button aria-expanded="false"><h3>Prepaid plans</h3><span class="metric">£25,000+ in sales</span><span class="toggle">Open</span></button>
     <div class="body">
       <div>
         <p><b>The problem.</b> Price came up again and again as a main reason customers cancelled their subscription.</p>
         <p><b>What I did.</b> I piloted plans where customers pay upfront for future weeks, for example 12 or 24 weeks, in return for a small discount on the total. I also ran smaller discounted plans, and asked these customers to refer people they knew to similar plans.</p>
       </div>
-      <p class="result"><b>Result.</b> Over £25,000 in sales. Customers committed for longer, and referrals brought in more prepaid customers.</p>
+      <p class="result"><b>Result.</b> Over £25,000 in sales. Customers also committed to us for longer.</p>
     </div></div>
 
   <div class="case"><button aria-expanded="false"><h3>Weekly customer feedback loop</h3><span class="metric">Every week, every dish</span><span class="toggle">Open</span></button>
     <div class="body">
       <div>
         <p><b>The problem.</b> The kitchen and operations teams needed a regular, clear view of what customers thought of the food.</p>
-        <p><b>What I did.</b> I survey customers every week with Microsoft Forms and turn the results into a report that opens the weekly team call, with action points for kitchen and operations. The old report only scored taste, texture and portion, which didn't tell the chef what to change. I rebuilt it to break every dish down by flavour, carbs, protein and sauce, and portion.</p>
+        <p><b>What I did.</b> I survey customers every week with Microsoft Forms and turn the results into a report that opens the weekly team call, with action points for kitchen and operations. The old report only scored taste, texture and portion, which didn't tell the chef what to change. I rebuilt it to break every dish down by flavour, carbs, protein, sauce and portion.</p>
       </div>
-      <p class="result"><b>Result.</b> When a trend shows up, the team makes a plan in the same call and the change goes into the next production cycle. <a href="https://lnkd.in/p/g3PvGd6x" target="_blank" rel="noopener">My LinkedIn post about it</a></p>
+      <p class="result"><b>Result.</b> When a trend shows up, the team makes a plan in the same call and the change goes into the next production cycle. When customers kept mentioning uneven portions, the kitchen and operations teams sat down together to fix it, and the portioning complaints stopped. <a href="https://lnkd.in/p/g3PvGd6x" target="_blank" rel="noopener">My LinkedIn post about it</a></p>
     </div></div>
   </div>
  </div>
@@ -314,7 +332,7 @@
 <section id="experience">
   <h2>Experience</h2>
   <div class="jobs">
-    <div class="job"><span class="when">Oct 2025 to now, London</span><div><h3>Tactical Growth, Customer Success at Eat Ping</h3><p>I'm the single point of contact for customer experience: customer success, email, WhatsApp and weekly feedback reporting to the founder. Since October 2026 I've also worked with the operations team at weekends, portioning, picking, packing and dispatching meals with the kitchen, so I work across growth, customer success and operations in a fast-growing start-up.</p></div></div>
+    <div class="job"><span class="when">Oct 2025 to now, London</span><div><h3>Tactical Growth, Customer Success at Eat Ping</h3><p>I'm the single point of contact for customer experience: customer success, email, WhatsApp and weekly feedback reporting to the founder. Since October 2026 I've also worked with the operations team at weekends, portioning, picking, packing and dispatching meals with the kitchen, so I work across growth, customer success and operations in a fast-growing start-up. I also moved most routine customer questions onto WhatsApp Business flows (Zepic, 360dialog) and a Claude project for email, so customers get a reply straight away, even out of hours.</p></div></div>
     <div class="job"><span class="when">Mar 2025 to Dec 2025, Coventry</span><div><h3>Customer Service Assistant (part time) at Vita Student</h3><p>Front desk and operations for over 750 rooms. I triaged tickets in Salesforce and co-organised weekly events.</p></div></div>
     <div class="job"><span class="when">Sep 2024 to Sep 2025</span><div><h3>MSc Engineering Business Management, Merit, University of Warwick</h3><p>My dissertation was on risk management in engineering projects.</p></div></div>
     <div class="job"><span class="when">Oct 2023 to Aug 2024, Bangalore</span><div><h3>Mechanical Design Trainee at STEER World</h3><p>I ran five design-to-assembly projects at once and cut delays by about 5% through change control and cross-team sign-off.</p></div></div>
@@ -350,8 +368,6 @@
   <div class="reel">
     <figure class="clip"><div class="frame"><video src="media/food.mp4" poster="media/food.jpg" muted loop playsinline preload="none" aria-label="Neil eating a new dish with chopsticks"></video><span class="state">Paused</span></div>
       <figcaption><b>New cuisines</b>Trying food I haven't had before is one of my favourite things to do.</figcaption></figure>
-    <figure class="clip"><div class="frame"><video src="media/sheep.mp4" poster="media/sheep.jpg" muted loop playsinline preload="none" aria-label="A sheep chewing grass on a hillside"></video><span class="state">Paused</span></div>
-      <figcaption><b>How I switch off</b>Watching sheep eat grass. They seem to have life figured out.</figcaption></figure>
     <figure class="clip"><div class="frame"><video src="media/scafell.mp4" poster="media/scafell.jpg" muted loop playsinline preload="none" aria-label="The path up Scafell Pike with Wastwater below"></video><span class="state">Paused</span></div>
       <figcaption><b>Scafell Pike</b>Climbing the highest mountain in England, in the Lake District.</figcaption></figure>
     <figure class="clip"><div class="frame"><video src="media/coast.mp4" poster="media/coast.jpg" muted loop playsinline preload="none" aria-label="Neil walking along a coastal path"></video><span class="state">Paused</span></div>
