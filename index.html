@@ -181,24 +181,46 @@
   .clip figcaption { margin-top: 14px; font-size: 15px; line-height: 1.45; }
   .clip figcaption b { display: block; font-weight: 600; font-size: 17px; margin-bottom: 2px; }
   /* Side project */
-  .project { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: center; }
-  .project h3 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; margin: 0 0 20px; }
+  .project { display: grid; grid-template-columns: minmax(0, 600px) auto; justify-content: start; gap: 64px; align-items: start; }
+  .project h2 { margin-bottom: 24px; }
   .project p { font-size: 18px; max-width: 52ch; margin: 0 0 16px; }
   .project .soon { color: var(--muted); font-size: 16px; }
   .built { border-top: 1px solid var(--line); padding-top: 16px; margin: 24px 0; max-width: 52ch; }
   .built dt { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 4px; }
   .built dd { margin: 0; font-size: 16px; }
-  .project .vid { max-width: min(410px, 41vh); width: 100%; justify-self: end; }
+  .project .vid { width: min(380px, calc((100vh - 150px) * 0.5625)); justify-self: start; }
   .project .clip { width: 100%; margin-left: auto; }
   .sound { position: absolute; right: 12px; bottom: 12px; font: 600 13px/1 inherit; font-family: inherit; color: #fff; background: rgba(0,0,0,.55); border: 0; border-radius: 4px; padding: 8px 10px; cursor: pointer; }
   .sound:hover { background: rgba(0,0,0,.75); }
-  @media (max-width: 820px) { .project { grid-template-columns: 1fr; gap: 32px; } .project .vid { justify-self: start; max-width: 315px; } }
+  @media (max-width: 820px) { .project { grid-template-columns: 1fr; gap: 32px; } .project .vid { justify-self: start; width: 100%; max-width: 315px; } }
   @media (max-width: 820px) {
     .reel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; gap: 16px; margin: 0 -16px; padding: 0 16px 8px; scrollbar-width: none; }
     .reel::-webkit-scrollbar { display: none; }
     .clip { flex: 0 0 68%; scroll-snap-align: start; }
     .clip:nth-child(even) { margin-top: 0; }
   }
+
+  /* Short laptop screens (for example 1280 x 800 at 150%): keep every block inside one screen */
+  @media (min-width: 821px) and (max-height: 760px) {
+    .pic { width: min(100%, 45svh, 530px); }
+    .work.h .work-head h2 { margin-bottom: 18px; }
+    .work.ring .case { width: min(600px, 47vw); margin-left: calc(min(600px, 47vw) / -2); padding: 2px 24px 14px; }
+    .work.ring .case button { padding: 16px 0 10px; }
+    .work.ring .case h3 { font-size: 1.15rem; }
+    .work.ring .case .metric { font-size: 1.3rem; }
+    .work.ring .case .body p { font-size: 15px; line-height: 1.45; margin-bottom: 8px; }
+    .reel .clip .frame { max-height: 42vh; }
+  }
+  /* The menu slides away while you scroll down and comes back when you scroll up */
+  .dock { transition: transform .35s ease; }
+  .dock.away { transform: translate(-50%, calc(100% + 32px)); }
+  /* Side by Side opens full screen */
+  #teaser .frame { cursor: zoom-in; }
+  .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; }
+  .lightbox[hidden] { display: none; }
+  .lightbox video { height: min(92vh, 177.7vw); max-width: 96vw; border-radius: 8px; background: #000; }
+  .lightbox .x { position: absolute; top: 16px; right: 16px; font: 600 15px/1 inherit; font-family: inherit; color: #fff; background: rgba(255,255,255,.15); border: 0; border-radius: 4px; padding: 10px 14px; cursor: pointer; }
+  .lightbox .x:hover { background: rgba(255,255,255,.28); }
 </style>
 </head>
 <body>
@@ -351,16 +373,15 @@
 </section>
 
 <section id="project">
-  <h2>Side project</h2>
   <div class="project">
     <div>
-      <h3>Side by Side</h3>
+      <h2>Side project: Side by Side</h2>
       <p>I'm building a private fitness tracker for partners and small groups. You log your weight, training, food, water and habits, then pick exactly what each person in your circle can see. You can cheer each other on and set shared goals.</p>
       <p>Your data is encrypted on your phone before it leaves, so nobody else can read it, me included. I built it with Claude Code.</p>
       <dl class="built"><dt>Built with</dt><dd>Claude Code, plain JavaScript, HTML and CSS, Supabase for the database and notifications, Cloudflare for hosting, the Claude API to estimate meals from a photo, and Open Food Facts for barcode scanning</dd></dl>
       <p class="soon">It isn't public yet. If you'd like to try it when it opens, <a href="mailto:neildhiren@gmail.com?subject=Side%20by%20Side">email me</a>.</p>
     </div>
-    <div class="vid"><figure class="clip" id="teaser"><div class="frame"><video src="media/side-by-side.mp4" poster="media/side-by-side.jpg" muted loop playsinline preload="none" aria-label="A 15-second teaser of the Side by Side app"></video><span class="state">Paused</span><button class="sound" type="button" aria-pressed="false">Play with sound</button></div></figure></div>
+    <div class="vid"><figure class="clip" id="teaser"><div class="frame"><video src="media/side-by-side.mp4" poster="media/side-by-side.jpg" muted loop playsinline preload="none" aria-label="A 15-second teaser of the Side by Side app"></video><span class="state">Paused</span><button class="sound" type="button">Watch with sound</button></div></figure></div>
   </div>
 </section>
 
@@ -441,14 +462,27 @@
     // Side by Side teaser: "Play with sound" restarts it with the music; press again to mute
     var tz = document.getElementById('teaser');
     if (tz) {
-      var tb = tz.querySelector('.sound'), tv = tz.querySelector('video');
-      tb.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (tv.muted) { try { tv.currentTime = 0; } catch (x) {} tv.muted = false; delete tz.dataset.held; play(tz); }
-        else { tv.muted = true; }
-        tb.textContent = tv.muted ? 'Play with sound' : 'Mute';
-        tb.setAttribute('aria-pressed', String(!tv.muted));
-      });
+      var tv = tz.querySelector('video');
+      var lb = document.createElement('div');
+      lb.className = 'lightbox'; lb.hidden = true;
+      lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', 'Side by Side teaser');
+      lb.innerHTML = '<button class="x" type="button">Close</button><video playsinline controls preload="none"></video>';
+      document.body.appendChild(lb);
+      var lv = lb.querySelector('video'), lx = lb.querySelector('.x'), opener = null;
+      lv.src = tv.getAttribute('src'); lv.poster = tv.getAttribute('poster');
+      var closeLb = function () { lv.pause(); lb.hidden = true; document.documentElement.style.overflow = ''; if (opener) opener.focus(); };
+      var openLb = function (e) {
+        e.preventDefault(); e.stopPropagation();
+        opener = tz.querySelector('.sound'); stop(tz, false);
+        lb.hidden = false; document.documentElement.style.overflow = 'hidden';
+        try { lv.currentTime = 0; } catch (x) {} lv.muted = false;
+        var p = lv.play(); if (p && p.catch) p.catch(function () {});
+        lx.focus();
+      };
+      tz.addEventListener('click', openLb, true);
+      lx.addEventListener('click', closeLb);
+      lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
     }
     if (!reduce && 'IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
@@ -620,7 +654,6 @@
   });
   /* ---------- the teaser grows as you scroll to it ---------- */
   mm.add('(min-width: 821px) and (prefers-reduced-motion: no-preference)', () => {
-    gsap.fromTo('#teaser', { width: '88%' }, { width: '100%', ease: 'none', scrollTrigger: { trigger: '#project', start: 'top 90%', end: 'top 40%', scrub: true } });
   });
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
@@ -666,6 +699,23 @@
   new IntersectionObserver(function (e) { on = e[0].isIntersecting; cancelAnimationFrame(raf); if (on || still) draw(); }).observe(c);
   size(); draw();
 })();
+</script>
+
+<script>
+  // Menu: hidden on the first screen (it has its own buttons) and while scrolling down; back when scrolling up
+  (function () {
+    var dock = document.querySelector('.dock'); if (!dock) return;
+    var last = window.scrollY;
+    if (last < innerHeight * 0.6) dock.classList.add('away');
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (y < innerHeight * 0.6) dock.classList.add('away');
+      else if (y < last - 4) dock.classList.remove('away');
+      else if (y > last + 4) dock.classList.add('away');
+      last = y;
+    }, { passive: true });
+    dock.addEventListener('focusin', function () { dock.classList.remove('away'); });
+  })();
 </script>
 </body>
 </html>
